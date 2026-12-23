@@ -8,7 +8,8 @@
     "test:e2e": "node tests/e2e.js",
     "test:all": "npm test && npm run test:e2e",
     "test:minigame": "node tests/minigame.e2e.js",
-    "test:release": "npm test && npm run test:e2e && npm run test:minigame",
+    "audit:minigame": "node tools/package-audit.js",
+    "test:release": "npm test && npm run test:e2e && npm run audit:minigame && npm run test:minigame",
     "build:minigame": "node tools/build-minigame.js",
     "preview:minigame": "node tools/minigame-server.js",
     "serve": "node tools/preview-server.js"
