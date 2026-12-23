@@ -2,11 +2,15 @@
   "name": "chengyu-kaisheng",
   "version": "0.1.0",
   "private": true,
-  "description": "成语开演啦：给 5–8 岁孩子的成语情境亲子小游戏（H5 上线验证版）",
+  "description": "成语开演啦：给 5–8 岁孩子的成语情境亲子小游戏（H5 上线验证版 + 原生微信小游戏工程）",
   "scripts": {
     "test": "node --test --test-isolation=none tests/core.test.js",
     "test:e2e": "node tests/e2e.js",
     "test:all": "npm test && npm run test:e2e",
+    "test:minigame": "node tests/minigame.e2e.js",
+    "test:release": "npm test && npm run test:e2e && npm run test:minigame",
+    "build:minigame": "node tools/build-minigame.js",
+    "preview:minigame": "node tools/minigame-server.js",
     "serve": "node tools/preview-server.js"
   },
   "devDependencies": {
