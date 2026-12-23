@@ -19,11 +19,15 @@
 git init -b main
 git add .
 git commit -m "feat: 成语开演啦 H5 上线验证版"
-gh repo create huoxiaoliang/chengyu-kaisheng --public --source=. --remote=origin --push
+gh repo create huoxiaoliang/chengyu-kaisheng --public --source=. --remote=origin
+# gh 默认可能采用 SSH；若本机未完成 GitHub 主机密钥校验，改用 HTTPS 推送
+git remote set-url origin https://github.com/huoxiaoliang/chengyu-kaisheng.git
+gh auth setup-git
+git push -u origin main
 gh api --method POST repos/huoxiaoliang/chengyu-kaisheng/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
-前置条件：本机有 Git、GitHub CLI 并已 `gh auth login`；Git 用户名与邮箱已配置。首次发布后 Pages 构建需要几十秒，可在 `gh api repos/huoxiaoliang/chengyu-kaisheng/pages/builds/latest` 查看状态，或直接刷新公开地址。
+前置条件：本机有 Git、GitHub CLI 并已 `gh auth login`；Git 用户名与邮箱已配置。本次实际执行时，`gh repo create ... --push` 通过 SSH 推送遇到 `Host key verification failed`，改为 HTTPS 远程、`gh auth setup-git` 后推送成功；上面的命令已写成可复现的稳定版本。首次发布后 Pages 构建需要几十秒，可在 `gh api repos/huoxiaoliang/chengyu-kaisheng/pages/builds/latest` 查看状态（本次约 28 秒后由 `building` 变为 `built`），或直接刷新公开地址。
 
 ### 1.3 后续更新与回滚
 
