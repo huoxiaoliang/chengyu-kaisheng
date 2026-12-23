@@ -30,7 +30,7 @@ minigame/
 │  ├─ draw.js                Canvas 基础绘图、图标、文字换行、中文标点禁则
 │  ├─ audio.js               wx.createInnerAudioContext 音效封装
 │  └─ vendor/                由 npm run build:minigame 同步的共享模块
-├─ audio/                    随包提示音（click / correct / retry / success，由构建脚本合成）
+├─ audio/                    随包提示音（click / correct / retry / success，构建脚本合成）+ 27 段离线朗读旁白（narration-{成语}-{teach|quiz|review}.mp3，tools/make-narration-mp3.py 生成）
 └─ README.md
 ```
 
@@ -68,7 +68,7 @@ npm run test:release      # 单测 + H5 E2E + 原生兼容层 E2E
 
 **与 H5 的已知差异 / 发布前仍需补充**
 
-- **没有真人语音朗读或合成语音**：原生端随包只有四段提示音；「听故事 / 听一听」不提供发声按钮，故事由大人读给孩子听。H5 的 `speechSynthesis` 是浏览器 API，微信小游戏原生 Canvas 里不可用。若将朗读作为核心体验，发布前应录制合规普通话音频（并计入包体 / CDN 白名单）或接入有商用授权的语音合成；未配备前不得在宣传里声称“可听故事”。
+- **朗读为预录打包音频**：原生端随包了 4 段提示音 + 27 段 edge-tts 神经语音（晓晓）离线朗读，覆盖 9 个成语 × teach/quiz/review 三场景；由 `tools/make-narration-mp3.py` 基于 `tools/_narrations.json` 一次性生成。edge-tts 是非官方接口，如失效需替换为商用授权语音；未替换为商用方案前，正式宣传不宜声称“真人录音”。H5 的 `speechSynthesis` 朗读依赖设备中文语音包，与原生端的预录音频是两套机制。
 - 家长门是六选一算术题，而非 H5 的输入框；防的是低龄儿童误触，不是安全认证。
 - 原生端未实现 H5 的屏幕阅读器语义、键盘焦点与 `prefers-reduced-motion` 等浏览器能力；儿童低龄主路径不依赖这些能力，但无障碍验收仍需另行进行。
 - 无账号、云同步、排行榜、广告、内购、聊天、录音、相册权限或联网请求；进度只在当前微信 / 设备的本机存储。清缓存或换设备不会同步。

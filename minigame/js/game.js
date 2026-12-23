@@ -432,6 +432,16 @@
             session.stage = 'quiz';
             resetPlayScroll();
             break;
+          case 'teach-listen':
+            if (!session || session.stage !== 'teach') return;
+            fx('click');
+            audio.narration(session.idiomId, 'teach');
+            break;
+          case 'quiz-listen':
+            if (!session || (session.stage !== 'quiz' && session.stage !== 'review')) return;
+            fx('click');
+            audio.narration(session.idiomId, session.stage);
+            break;
           case 'answer':
             if (!session || session.feedback) return;
             optId = data;
@@ -1146,6 +1156,7 @@
       var layout = D.layoutRuns(ctx, runs, innerW, 19, 30);
       var cardH = 12 + 20 + 8 + layout.height + 14;
       rel += cardH + 12;
+      var listenRel = rel; rel += 44 + 10;
       var cueRel = rel;
       var cueInnerW = pw - 72;
       var cueLines = D.wrap(ctx, x.cue, cueInnerW, 14.4, 500);
@@ -1189,6 +1200,13 @@
       D.icon(ctx, 'theater', px + 23, cyCard + 22, 16, COL.coral);
       D.text(ctx, '故事里这样说', px + 37, cyCard + 22.5, { size: 13, weight: 700, color: COL.muted });
       D.drawRuns(ctx, layout, px + 16, cyCard + 12 + 20 + 8, { weight: 500, color: COL.body });
+
+      // 听一遍故事（离线朗读旁白）
+      var ly = off + listenRel;
+      D.button(ctx, px + 8, ly, pw - 16, 44, '听一遍故事', {
+        variant: 'soft', size: 15.5, icon: 'volume', iconSize: 18, radius: 14, color: COL.tealDark
+      });
+      reg('teach-listen', px + 8, ly, pw - 16, 44, 'teach-listen', null, clip, sk);
 
       // 小线索
       var cyCue = off + cueRel;
@@ -1236,6 +1254,7 @@
       var layout = D.layoutRuns(ctx, runs, innerW, 19.5, 30.5);
       var cardH = 12 + 20 + 8 + layout.height + 14;
       rel += cardH + 16;
+      var listenRel = rel; rel += 44 + 10;
       var promptRel = rel; rel += 20 + 16;
       var optsRel = rel;
       var optH = 66, optGap = 10;
@@ -1276,6 +1295,13 @@
       D.icon(ctx, 'theater', px + 23, cyCard + 22, 16, COL.coral);
       D.text(ctx, '读一读，想一想', px + 37, cyCard + 22.5, { size: 13, weight: 700, color: COL.muted });
       D.drawRuns(ctx, layout, px + 16, cyCard + 12 + 20 + 8, { weight: 500, color: COL.body });
+
+      // 听一遍题目（离线朗读旁白，teach/quiz/review 三场景都有入口）
+      var ly2 = off + listenRel;
+      D.button(ctx, px + 8, ly2, pw - 16, 44, '听一遍题目', {
+        variant: 'soft', size: 15.5, icon: 'volume', iconSize: 18, radius: 14, color: COL.tealDark
+      });
+      reg('quiz-listen', px + 8, ly2, pw - 16, 44, 'quiz-listen', null, clip, sk);
 
       // 选择提示
       var py = off + promptRel + 10;

@@ -71,7 +71,7 @@ E2E 默认调用本机 Google Chrome（Windows 默认安装路径），原生 E2
 **未验证 / 未完成**
 
 - **还不是已发布的微信小游戏**：账号已注册（AppID `wx6e24b7ff1ad62094`），基础信息已提交（审核中），代码已上传为开发版本 1.0.0；但**没有在真实微信 / 真机上运行过**，尚未提交审核、未接入健康系统、未完成备案。兼容层 E2E 只验证原生代码路径，不能代替微信运行时与真机验收。
-- **原生端尚未加入真人 / 合成语音朗读**：只随包了 4 段提示音，故事由大人读给孩子听；如要把“听故事”作为核心卖点，发布前需补上有商用授权的语音资源或合成服务。H5 的朗读依赖设备中文语音包，需单独验收。
+- **原生端朗读已补上**：随包 27 段 edge-tts 神经语音（晓晓）离线朗读，覆盖 9 个成语 × teach/quiz/review 三个场景，由 `tools/make-narration-mp3.py` 一次性生成（`tools/_narrations.json` 为文本快照）。edge-tts 是非官方接口，如失效需替换为有商用授权的语音资源；H5 的朗读依赖设备中文语音包，需单独验收。
 - **没有真实手机 / 儿童样本验证，也没有证明学习效果**：间隔复习、新情境迁移与离屏表达是有研究依据的设计假设，不是本产品已经被证实的疗效；不得使用“两周打卡多少天能学会”之类承诺。
 - 没有账号、云同步、付费、广告、排名、家长身份认证或后台；清浏览器数据或清小游戏本机存储会丢进度，换设备不同步。
 
@@ -101,7 +101,7 @@ E2E 默认调用本机 Google Chrome（Windows 默认安装路径），原生 E2
 ├─ minigame/                   可直接导入微信开发者工具的原生小游戏工程
 │  ├─ game.js / game.json / project.config.json
 │  ├─ js/                      原生 Canvas UI、绘图、音频封装与共享逻辑产物
-│  └─ audio/                   四段离线提示音
+│  └─ audio/                   四段离线提示音 + 27 段离线朗读旁白（MP3）
 ├─ tests/
 │  ├─ core.test.js             Node 内置测试运行器
 │  ├─ e2e.js                   H5 的 Playwright-Core 全流程与截图
@@ -111,6 +111,7 @@ E2E 默认调用本机 Google Chrome（Windows 默认安装路径），原生 E2
 │  ├─ shot-sheet.js            用本机 Chrome 截取插画校样
 │  ├─ illustration-sheet.html
 │  ├─ build-minigame.js        同步共享模块 + 合成随包提示音
+│  ├─ make-narration-mp3.py    用 edge-tts 批量生成 27 段离线朗读旁白（读 tools/_narrations.json）
 │  ├─ minigame-harness.*       仅开发验收用的 wx 最小兼容层（不进小游戏包）
 │  └─ minigame-server.js       原生兼容层预览服务器
 └─ docs/                       调研、设计、测试、部署、家长指南与截图

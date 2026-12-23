@@ -45,6 +45,12 @@ const same = (a, b, msg) => assert.deepEqual(a, b, msg);
     const wav = path.join(ROOT, 'minigame', 'audio', name + '.wav');
     assert.ok(fs.existsSync(wav) && fs.statSync(wav).size > 44, '随包提示音缺少：minigame/audio/' + name + '.wav（请运行 npm run build:minigame）');
   }
+  for (const id of ['xing', 'qi', 'chui', 'yi', 'san', 'jin', 'po', 'shou', 'xiong']) {
+    for (const scene of ['teach', 'quiz', 'review']) {
+      const mp3 = path.join(ROOT, 'minigame', 'audio', 'narration-' + id + '-' + scene + '.mp3');
+      assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 44, '随包朗读音频缺少：minigame/audio/narration-' + id + '-' + scene + '.mp3（请运行 tools/make-narration-mp3.py）');
+    }
+  }
   fs.mkdirSync(SHOTS, { recursive: true });
   const server = await listen(0, '127.0.0.1');
   const base = 'http://127.0.0.1:' + server.address().port;
@@ -132,12 +138,22 @@ const same = (a, b, msg) => assert.deepEqual(a, b, msg);
   d = await tap('home-start');
   same(d.screen, 'play'); same(d.stage, 'teach'); same(d.type, 'new'); same(d.idiomId, 'xing');
   assert.ok(d.targets.some((t) => t.id === 'teach-next'), '看故事页应有去选成语按钮');
+  assert.ok(d.targets.some((t) => t.id === 'teach-listen'), '看故事页应有听一遍故事按钮');
+  const playsBefore = await page.evaluate(() => window.__CYK_HARNESS__.audioPlays.length);
+  d = await tap('teach-listen');
+  const playsAfter = await page.evaluate(() => window.__CYK_HARNESS__.audioPlays.slice());
+  assert.ok(playsAfter.length > playsBefore && playsAfter[playsAfter.length - 1] === 'audio/narration-xing-teach.mp3', '点听故事应播放随包 narration-xing-teach.mp3');
   await shot('04-teach.png');
   d = await tap('teach-next');
   same(d.stage, 'quiz', '应进入选成语');
   same(d.options.length, 3, '第一题应给出三个选项');
   same([...d.options].sort(), ['chui', 'shou', 'xing'], '第一题选项应是同幕的三个成语');
   assert.ok(d.options.includes('xing'), '第一题正确选项应在其中');
+  assert.ok(d.targets.some((t) => t.id === 'quiz-listen'), '选成语页应有听一遍题目按钮');
+  const playsBefore2 = await page.evaluate(() => window.__CYK_HARNESS__.audioPlays.length);
+  d = await tap('quiz-listen');
+  const playsAfter2 = await page.evaluate(() => window.__CYK_HARNESS__.audioPlays.slice());
+  assert.ok(playsAfter2.length > playsBefore2 && playsAfter2[playsAfter2.length - 1] === 'audio/narration-xing-quiz.mp3', '点听题目应播放随包 narration-xing-quiz.mp3');
   await shot('05-quiz.png');
   const wrongId = d.options.find((x) => x !== 'xing');
   d = await tap('answer-' + wrongId);
