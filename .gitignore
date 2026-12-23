@@ -4,3 +4,4 @@ node_modules/
 Thumbs.db
 *.log
 docs/screenshots/debug-failure.png
+minigame/project.private.config.json

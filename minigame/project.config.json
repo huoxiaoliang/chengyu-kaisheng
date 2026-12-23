@@ -1,7 +1,8 @@
 {
   "description": "成语开演啦 · 原生微信小游戏工程（Canvas 2D，无外链资源）",
   "packOptions": {
-    "ignore": []
+    "ignore": [],
+    "include": []
   },
   "setting": {
     "urlCheck": true,
@@ -11,11 +12,29 @@
     "minified": true,
     "compileHotReLoad": false,
     "uglifyFileName": false,
-    "checkInvalidKey": true
+    "checkInvalidKey": true,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
   },
   "compileType": "game",
   "libVersion": "3.6.0",
-  "appid": "touristappid",
+  "appid": "wx6e24b7ff1ad62094",
   "projectname": "chengyu-kaisheng-native",
-  "condition": {}
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "isGameTourist": false,
+  "editorSetting": {}
 }
