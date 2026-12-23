@@ -92,7 +92,7 @@
 
 ### 6.4 匿名反馈表模板（家长填写）
 
-> 可直接打印使用：[反馈表单页](feedback-sheet.html)（A4 一页，Ctrl+P 打印，或照抄到纸上）。
+> 可直接打印使用：[反馈表单页](../feedback-sheet.html)（A4 一页，Ctrl+P 打印，或照抄到纸上；线上地址 https://huoxiaoliang.github.io/chengyu-kaisheng/feedback-sheet.html）。
 
 | 字段 | 填写说明 |
 | --- | --- |
