@@ -1,0 +1,15 @@
+{
+  "name": "chengyu-kaisheng",
+  "version": "0.1.0",
+  "private": true,
+  "description": "成语开演啦：给 5–8 岁孩子的成语情境亲子小游戏（H5 上线验证版）",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/core.test.js",
+    "test:e2e": "node tests/e2e.js",
+    "test:all": "npm test && npm run test:e2e",
+    "serve": "node tools/preview-server.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

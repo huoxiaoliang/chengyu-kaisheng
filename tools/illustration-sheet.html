@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成语开演啦 · 插画校样</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; background: #f4eee3; color: #26354a; font-family: "Microsoft YaHei", sans-serif; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    p { margin: 0 0 22px; color: #6f6a62; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1260px; margin: 0 auto; }
+    .cell { background: #fffaf0; border: 1px solid #e2d6c2; border-radius: 18px; padding: 12px; box-shadow: 0 6px 16px rgba(84, 61, 33, .07); }
+    .cell.hidden { display: none; }
+    canvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .label { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 14px; font-weight: 700; }
+    .label small { color: #80776b; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <h1>成语开演啦 · 场景校样</h1>
+  <p>100 × 54 逻辑坐标 · 27 个原创矢量场景 · 此页面仅用于开发校样</p>
+  <div class="grid" id="grid"></div>
+  <script src="../js/content.js"></script>
+  <script src="../js/illustrations.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var only = params.get('only');
+      var grid = document.getElementById('grid');
+      var rounds = { teach: '初遇', quiz: '迁移', review: '复习' };
+      CYK.Content.IDIOMS.forEach(function (idiom) {
+        ['teach', 'quiz', 'review'].forEach(function (round) {
+          var key = idiom[round].illustration;
+          var cell = document.createElement('div');
+          cell.className = 'cell';
+          if (only && key.indexOf(only) !== 0) cell.classList.add('hidden');
+          var cv = document.createElement('canvas');
+          var cssW = 388;
+          var cssH = Math.round(cssW * 54 / 100);
+          var dpr = 2;
+          cv.width = cssW * dpr; cv.height = cssH * dpr;
+          cv.style.aspectRatio = '100 / 54';
+          var ctx = cv.getContext('2d');
+          ctx.scale(dpr, dpr);
+          try {
+            CYK.Illustrations.draw(ctx, key, 0, 0, cssW, cssH);
+          } catch (err) {
+            console.error(key + ': ' + err.message);
+            cell.classList.add('hidden');
+            return;
+          }
+          ctx.strokeStyle = '#eadfcd'; ctx.lineWidth = 1;
+          cell.appendChild(cv);
+          var label = document.createElement('div');
+          label.className = 'label';
+          label.innerHTML = '<span>' + idiom.word + ' · ' + rounds[round] + '</span><small>' + key + '</small>';
+          cell.appendChild(label);
+          grid.appendChild(cell);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
