@@ -82,6 +82,8 @@ E2E 默认调用本机 Google Chrome（Windows 默认安装路径），原生 E2
 - [测试与验收报告](docs/03-test-report.md)：15 项单测、11 组 H5 E2E、9 组原生兼容层 E2E、逐张目检、已修复问题与未覆盖项。
 - [部署与上线指南](docs/04-deployment-guide.md)：公开地址、GitHub Pages 更新与回滚、原生工程导入、微信提审与合规清单。
 - [家长试玩与反馈指南](docs/05-parent-trial-guide.md)：不同年龄怎么陪玩、两周家庭试用流程、匿名反馈表与停止使用条件。
+- [提审与发布操作手册](docs/07-submission-runbook.md)：重新上传、提交审核、备案、发布的逐步操作与实操踩坑记录。
+- [用户隐私保护指引草稿](docs/08-privacy-guide-draft.md)：不采集任何个人信息的声明模板，可直接粘贴到公众平台。
 - [原生小游戏工程说明](minigame/README.md)：导入微信开发者工具、AppID、与 H5 的差异、真机验收与发布清单。
 - [插画与 27 场景校样](docs/screenshots/proof-all.png)
 
